@@ -1,0 +1,78 @@
+Create a simple IoT Water Level Monitoring website using Node.js, Express, EJS, Express and Socket.IO.
+
+The ESP8266 will send the analog water sensor value (0–1023) to the server.
+
+Requirements
+
+- Blue and white modern UI.
+- Responsive and clean design.
+- Single-page website.
+- No login, database, or authentication.
+- Lightweight project focused only on displaying live water level.
+
+Backend
+
+Create an API endpoint:
+
+/water?value=
+
+Example:
+
+https://your-replit-url.replit.dev/water?value=650
+
+The ESP8266 will continuously send analog values to this endpoint.
+
+Frontend
+
+Create a beautiful dashboard containing:
+
+- 💧 Large animated water droplet in the center of the page.
+- The droplet should have a transparent outline.
+- Blue water should fill from the bottom according to the analog sensor value.
+- Add a smooth animated wave at the top of the water.
+- Water level should animate smoothly whenever the value changes.
+
+Display inside the droplet:
+
+- Water Level Percentage
+
+Below the droplet display:
+
+- Current Sensor Value (0–1023)
+- Water Level Percentage
+- Water Status
+
+Status ranges:
+
+- 0–150 → Dry ⚪
+- 151–400 → Low Water 💧
+- 401–700 → Medium Water 🌊
+- 701–1023 → High Water 💙
+
+Add a horizontal blue progress bar below the droplet that also updates live.
+
+Live Updates
+
+- Use Socket.IO.
+- The webpage must update instantly whenever the ESP sends a new value.
+- No page refresh should be required.
+
+Animations
+
+- Smooth water filling animation.
+- Animated wave moving across the water surface.
+- Gentle floating effect for the droplet.
+- Small bubbles rising inside the droplet when water level is above 50%.
+- Blue glow around the droplet when water level exceeds 80%.
+
+Theme
+
+Use a modern blue-and-white color palette with rounded cards, soft shadows, and a clean dashboard appearance suitable for demonstrating an IoT water monitoring system.
+
+Project Structure
+
+- server.js
+- views/index.ejs
+- public/style.css
+
+Keep the code simple, organized, and easy to understand. The only purpose of this application is to receive analog water sensor values from the ESP8266 and visualize the live water level in an attractive animated dashboard.

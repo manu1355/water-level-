@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Water Level Monitor</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <span class="header-badge">IoT · Live</span>
+      <h1>Water Level Monitor</h1>
+      <p class="subtitle">Real-time tank readings from your ESP8266 sensor</p>
+    </header>
+
+    <main class="card">
+      <div class="droplet-wrap" id="dropletWrap">
+        <svg class="droplet-svg" viewBox="0 0 200 240" aria-hidden="true">
+          <defs>
+            <clipPath id="dropletClip">
+              <path d="M100 8 C100 8 24 108 24 162 C24 205.2 57.8 232 100 232 C142.2 232 176 205.2 176 162 C176 108 100 8 100 8 Z" />
+            </clipPath>
+            <linearGradient id="waterGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5ec8f8" />
+              <stop offset="100%" stop-color="#1565c0" />
+            </linearGradient>
+          </defs>
+
+          <g clip-path="url(#dropletClip)">
+            <rect id="waterFill" x="0" width="200" y="240" height="240" fill="url(#waterGradient)" />
+            <path id="waveBack" class="wave wave-back" d="" fill="rgba(255,255,255,0.35)" />
+            <path id="waveFront" class="wave wave-front" d="" fill="rgba(255,255,255,0.55)" />
+            <g id="bubbles" class="bubbles"></g>
+          </g>
+
+          <path class="droplet-outline" d="M100 8 C100 8 24 108 24 162 C24 205.2 57.8 232 100 232 C142.2 232 176 205.2 176 162 C176 108 100 8 100 8 Z" />
+        </svg>
+
+        <div class="droplet-readout">
+          <span id="percentageValue" class="percentage"><%= reading.available ? `${reading.percentage}%` : "N/A" %></span>
+          <span class="percentage-label">Water Level</span>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">Sensor Value</span>
+          <span id="sensorValue" class="stat-value"><%= reading.available ? reading.value : "N/A" %></span>
+          <span class="stat-hint">100–598 range</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Water Level</span>
+          <span id="statValue" class="stat-value"><%= reading.available ? `${reading.percentage}%` : "N/A" %></span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Status</span>
+          <span id="statusValue" class="stat-value status-value"><%= reading.statusEmoji %> <%= reading.status %></span>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill" style="width: <%= reading.available ? reading.percentage : 0 %>%;"></div>
+      </div>
+
+      <p class="connection" id="connectionState">Connecting to live feed…</p>
+    </main>
+
+    <footer class="footer">
+      <p>Endpoint: <code>/water?value=100-598</code> · Updates pushed instantly via Socket.IO</p>
+    </footer>
+  </div>
+
+  <script>
+    window.__INITIAL_READING__ = <%- JSON.stringify(reading) %>;
+  </script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>
