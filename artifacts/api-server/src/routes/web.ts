@@ -27,4 +27,6 @@ router.get("/water", (req, res) => {
   res.json({ success: true, reading });
 });
 
-router.get("/api/reading", (_req, res) => { res.json(getReading()); });`n`nexport default router;
+router.get('/api/reading', (_req, res) => { res.json(getReading()); });
+
+export default router;
